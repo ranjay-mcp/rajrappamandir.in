@@ -897,3 +897,78 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
     }
 }
 
+        /* Hotel page styles are scoped to avoid changing existing site pages. */
+        .hotel-page { overflow:hidden; }
+        .hotel-page .hotel-hero {
+            min-height:440px; display:flex; align-items:center; color:#fff;
+            background:linear-gradient(90deg,rgba(38,8,8,.91),rgba(38,8,8,.56)),
+              url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Chhinnamastika%20Temple%20Rajrappa.jpg") center/cover no-repeat;
+        }
+        .hotel-page .hotel-hero-content { width:min(1160px,92%); margin:auto; padding:75px 0; }
+        .hotel-page .eyebrow { color:#f1d99e; font:700 12px Arial,sans-serif; letter-spacing:2.5px; text-transform:uppercase; }
+        .hotel-page .hotel-hero h1 { max-width:800px; color:#fff9ef; font-size:clamp(2.35rem,5.5vw,4.2rem); line-height:1.1; margin:18px 0; }
+        .hotel-page .hotel-hero p { max-width:700px; color:#f8ede2; font-size:1.12rem; }
+        .hotel-page .hotel-btn { display:inline-block; border:1px solid transparent; border-radius:6px; padding:12px 22px; margin:12px 8px 0 0; background:var(--g,#d6a23a); color:var(--d,#3b1010); font:700 14px Arial,sans-serif; cursor:pointer; }
+        .hotel-page .hotel-btn:hover { background:#edc16b; color:var(--d,#3b1010); }
+        .hotel-page .hotel-btn.secondary { border-color:var(--m,#7a1f1f); background:transparent; color:var(--m,#7a1f1f); }
+        .hotel-page .hotel-section { width:min(1160px,92%); margin:auto; padding:68px 0; }
+        .hotel-page .section-heading { max-width:780px; margin:0 auto 34px; text-align:center; }
+        .hotel-page .section-heading h2 { margin:10px 0 14px; color:var(--d,#3b1010); font-size:clamp(1.8rem,4vw,2.7rem); }
+        .hotel-page .section-heading p { color:var(--u,#75675e); }
+        .hotel-page .hotel-search-panel { position:relative; z-index:2; width:min(1080px,92%); margin:-38px auto 0; padding:24px; background:#fff; border:1px solid var(--l,#eadbc9); border-radius:16px; box-shadow:0 14px 35px #3b10101c; }
+        .hotel-page .search-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:end; }
+        .hotel-page label { display:block; margin-bottom:7px; color:var(--d,#3b1010); font:700 13px Arial,sans-serif; }
+        .hotel-page input,.hotel-page select,.hotel-page textarea { width:100%; min-height:46px; margin:0; padding:11px 12px; border:1px solid var(--l,#eadbc9); border-radius:7px; background:#fff; color:var(--t,#332a25); font:15px Arial,sans-serif; }
+        .hotel-page textarea { min-height:120px; resize:vertical; }
+        .hotel-page .search-grid .hotel-btn { width:100%; margin:0; min-height:46px; }
+        .hotel-page .hotel-intro { display:grid; grid-template-columns:1fr 1fr; gap:42px; align-items:center; }
+        .hotel-page .hotel-intro img { display:block; width:100%; height:360px; object-fit:cover; border-radius:14px; box-shadow:0 12px 35px #3b10101c; }
+        .hotel-page .hotel-intro p { color:var(--u,#75675e); }
+        .hotel-page .hotel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+        .hotel-page .hotel-card { overflow:hidden; border:1px solid var(--l,#eadbc9); border-radius:14px; background:#fff; transition:transform .2s ease,box-shadow .2s ease; }
+        .hotel-page .hotel-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px #3b10101a; }
+        .hotel-page .hotel-card img { display:block; width:100%; height:220px; object-fit:cover; }
+        .hotel-page .hotel-card-content { padding:21px; }
+        .hotel-page .hotel-card h3 { margin:0 0 8px; color:var(--d,#3b1010); font-size:22px; }
+        .hotel-page .hotel-meta { color:var(--u,#75675e); font:13px Arial,sans-serif; }
+        .hotel-page .hotel-meta i { color:var(--m,#7a1f1f); margin-right:5px; }
+        .hotel-page .hotel-card p { color:var(--u,#75675e); font-size:14px; }
+        .hotel-page .amenities { display:flex; flex-wrap:wrap; gap:12px; padding:13px 0; border-top:1px solid var(--l,#eadbc9); border-bottom:1px solid var(--l,#eadbc9); }
+        .hotel-page .amenities span { color:var(--u,#75675e); font:12px Arial,sans-serif; }
+        .hotel-page .amenities i { color:var(--g,#d6a23a); margin-right:5px; }
+        .hotel-page .card-actions { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; }
+        .hotel-page .price-note { color:var(--m,#7a1f1f); font:700 14px Arial,sans-serif; }
+        .hotel-page .price-note small { display:block; margin-top:4px; color:var(--u,#75675e); font-weight:400; }
+        .hotel-page .card-actions .hotel-btn { margin:0; padding:10px 15px; }
+        .hotel-page .notice { margin-top:24px; padding:16px 18px; border-left:4px solid var(--g,#d6a23a); border-radius:0 8px 8px 0; background:#fff5e5; color:var(--t,#332a25); font-size:14px; }
+        .hotel-page .benefits-section { background:#f3e8d8; }
+        .hotel-page .benefits-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+        .hotel-page .benefit { padding:26px 20px; border:1px solid var(--l,#eadbc9); border-radius:12px; background:#fff; text-align:center; }
+        .hotel-page .benefit i { color:var(--m,#7a1f1f); font-size:29px; }
+        .hotel-page .benefit h3 { margin:12px 0 7px; color:var(--d,#3b1010); font-size:18px; }
+        .hotel-page .benefit p { margin:0; color:var(--u,#75675e); font-size:13px; }
+        .hotel-page .enquiry-panel { max-width:850px; margin:auto; padding:30px; border:1px solid var(--l,#eadbc9); border-radius:16px; background:#fff; box-shadow:0 10px 30px #3b101012; }
+        .hotel-page .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .hotel-page .form-field.full { grid-column:1/-1; }
+        .hotel-page .enquiry-panel .hotel-btn { width:100%; }
+        .hotel-page .form-help { margin:15px 0 0; color:var(--u,#75675e); font-size:12px; }
+        .hotel-page .location-band { background:#fff5e5; text-align:center; }
+        .hotel-page .location-band p { max-width:760px; margin:0 auto; color:var(--u,#75675e); }
+        .hotel-page a:focus-visible,.hotel-page button:focus-visible { outline:3px solid var(--g,#d6a23a); outline-offset:3px; }
+        @media(max-width:900px) {
+            .hotel-page .hotel-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .hotel-page .benefits-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .hotel-page .search-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
+        @media(max-width:640px) {
+            .hotel-page .hotel-hero { min-height:390px; background-position:58% center; }
+            .hotel-page .hotel-hero-content { padding:55px 0; }
+            .hotel-page .hotel-section { padding:48px 0; }
+            .hotel-page .hotel-intro,.hotel-page .hotel-grid,.hotel-page .benefits-grid,
+            .hotel-page .search-grid,.hotel-page .form-grid { grid-template-columns:1fr; }
+            .hotel-page .hotel-intro img { height:270px; }
+            .hotel-page .form-field.full { grid-column:auto; }
+            .hotel-page .hotel-search-panel { padding:18px; }
+            .hotel-page .enquiry-panel { padding:20px; }
+        }
+    
