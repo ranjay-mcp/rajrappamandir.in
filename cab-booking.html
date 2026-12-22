@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#7a1f1f">
     <title>Cab Booking for Rajrappa Mandir | Maa Chhinnamasta Temple</title>
     <link rel="canonical" href="https://rajrappamandir.in/cab-booking.html">
-    <link rel="stylesheet" href="assetes/style.css?v=3">
+    <link rel="stylesheet" href="assetes/style.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Open Graph / Social Media Share Tags -->
 <meta property="og:type" content="website">
@@ -87,7 +87,7 @@
                     <div>
                         <div class="eyebrow">For Cab Owners</div>
                         <h2>Register Your Cab</h2>
-                        <p>Run a cab service around Rajrappa, Ramgarh or Ranchi? Fill in your details and send them to us on WhatsApp. We will add your cab to this page after checking the details.</p>
+                        <p>Run a cab service around Rajrappa, Ramgarh or Ranchi? Fill in your details below. We will check them and add your cab to this page.</p>
                     </div>
                     <i class="fa-brands fa-whatsapp cab-cta-icon" aria-hidden="true"></i>
                 </div>
@@ -139,9 +139,15 @@
                             </select>
                         </div>
                     </div>
+                    <!-- Spam trap: hidden from people, bots tend to fill it in -->
+                    <div class="cab-hp" aria-hidden="true">
+                        <label for="regWebsite">Website</label>
+                        <input type="text" id="regWebsite" name="website" tabindex="-1" autocomplete="off">
+                    </div>
                     <p class="cab-form-error" id="regError" role="alert" hidden></p>
-                    <button type="submit" class="hotel-btn whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send Details on WhatsApp</button>
-                    <p class="form-help">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+                    <p class="cab-form-success" id="regSuccess" role="status" hidden></p>
+                    <button type="submit" class="hotel-btn whatsapp" id="regSubmit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Submit Registration</span></button>
+                    <p class="form-help">Your cab will appear on this page after we have checked your details.</p>
                 </form>
             </div>
         </section>
@@ -150,7 +156,11 @@
     <div id="footer"></div>
 
     <script>
-    // WhatsApp number that receives cab registration requests (country code + number, digits only).
+    // Google Apps Script web-app URL (see apps-script/README.md). Paste it between the quotes.
+    // While empty, the form falls back to opening WhatsApp with the details filled in.
+    const CAB_API_URL = "";
+
+    // WhatsApp number used by that fallback (country code + number, digits only).
     const CAB_REGISTRATION_WHATSAPP = "916200159525";
 
     (function () {
@@ -260,9 +270,23 @@
             });
         });
 
-        // Cab registration: build a WhatsApp message from the form.
+        // ----- Cab registration -----
         const regForm = document.getElementById("cabRegisterForm");
         const regError = document.getElementById("regError");
+        const regSuccess = document.getElementById("regSuccess");
+        const regSubmit = document.getElementById("regSubmit");
+
+        function showError(message, field) {
+            regSuccess.hidden = true;
+            regError.textContent = message;
+            regError.hidden = false;
+            if (field) field.focus();
+        }
+
+        function setSending(sending) {
+            regSubmit.disabled = sending;
+            regSubmit.querySelector("span").textContent = sending ? "Submitting…" : "Submit Registration";
+        }
 
         regForm.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -271,51 +295,97 @@
                 return !String(f[name].value).trim();
             });
             const phone = cleanPhone(f.phone.value);
+            const seats = parseInt(f.seats.value, 10);
 
-            let message = "";
-            if (missing.length) message = "Please fill in all the fields.";
-            else if (!phone) message = "Please enter a valid 10-digit mobile number.";
-
-            if (message) {
-                regError.textContent = message;
-                regError.hidden = false;
-                (missing.length ? f[missing[0]] : f.phone).focus();
-                return;
-            }
+            if (missing.length) return showError("Please fill in all the fields.", f[missing[0]]);
+            if (!phone) return showError("Please enter a valid 10-digit mobile number.", f.phone);
+            if (!(seats >= 1 && seats <= 20)) return showError("Please enter the number of seats (1–20).", f.seats);
             regError.hidden = true;
 
+            const data = {
+                owner: f.owner.value.trim(),
+                phone: phone,
+                type: f.type.value,
+                model: f.model.value.trim(),
+                seats: seats,
+                ac: f.ac.value,
+                area: f.area.value.trim(),
+                whatsapp: f.whatsapp.value,
+                website: f.website.value // spam trap
+            };
+
+            if (CAB_API_URL) submitToApi(data);
+            else openWhatsAppFallback(data);
+        });
+
+        // Saves the registration in the Google Sheet; the script then sends the WhatsApp alert.
+        function submitToApi(data) {
+            setSending(true);
+            // text/plain keeps this a "simple" request, which Apps Script accepts cross-origin.
+            fetch(CAB_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+                .then(function (res) { return res.json(); })
+                .then(function (result) {
+                    if (!result.ok) throw new Error(result.error || "Registration failed.");
+                    regForm.reset();
+                    regSuccess.textContent = "Thank you! Your cab has been submitted. It will appear on this page once we have checked the details.";
+                    regSuccess.hidden = false;
+                })
+                .catch(function (error) {
+                    console.error(error);
+                    showError(error.message && error.message !== "Failed to fetch"
+                        ? error.message
+                        : "We could not submit your registration. Please check your connection and try again.");
+                })
+                .finally(function () { setSending(false); });
+        }
+
+        // Used only while CAB_API_URL is empty: opens WhatsApp with the details filled in.
+        function openWhatsAppFallback(data) {
             const text = [
                 "Namaste, I would like to register my cab on rajrappamandir.in.",
                 "",
-                "Owner name: " + f.owner.value.trim(),
-                "Contact number: " + formatPhone(phone),
-                "WhatsApp on this number: " + f.whatsapp.value,
-                "Car type: " + f.type.value,
-                "Car model: " + f.model.value.trim(),
-                "Seats: " + f.seats.value,
-                "AC: " + f.ac.value,
-                "Area: " + f.area.value.trim()
+                "Owner name: " + data.owner,
+                "Contact number: " + formatPhone(data.phone),
+                "WhatsApp on this number: " + data.whatsapp,
+                "Car type: " + data.type,
+                "Car model: " + data.model,
+                "Seats: " + data.seats,
+                "AC: " + data.ac,
+                "Area: " + data.area
             ].join("\n");
 
             const url = "https://wa.me/" + CAB_REGISTRATION_WHATSAPP + "?text=" + encodeURIComponent(text);
             const win = window.open(url, "_blank");
             if (win) win.opener = null;
             else window.location.href = url; // pop-up blocked: open in the same tab
-        });
+        }
 
-        fetch("/assetes/cabs.json")
-            .then(function (res) {
-                if (!res.ok) throw new Error("Unable to load cab list (" + res.status + ")");
+        // ----- Cab list: cabs.json (added by hand) + approved cabs from the Google Sheet -----
+        function loadJson(url) {
+            return fetch(url).then(function (res) {
+                if (!res.ok) throw new Error("Unable to load " + url + " (" + res.status + ")");
                 return res.json();
-            })
-            .then(function (data) {
-                cabs = Array.isArray(data.cabs) ? data.cabs : [];
-                render("all");
-            })
-            .catch(function (error) {
-                console.error(error);
-                grid.replaceChildren(el("p", "cab-empty", "The cab list could not be loaded. Please try again later."));
+            }).then(function (data) {
+                return Array.isArray(data.cabs) ? data.cabs : [];
             });
+        }
+
+        const sources = [loadJson("/assetes/cabs.json")];
+        if (CAB_API_URL) sources.push(loadJson(CAB_API_URL));
+
+        Promise.allSettled(sources).then(function (results) {
+            const loaded = results.filter(function (r) { return r.status === "fulfilled"; });
+            results.forEach(function (r) { if (r.status === "rejected") console.error(r.reason); });
+
+            if (!loaded.length) {
+                grid.replaceChildren(el("p", "cab-empty", "The cab list could not be loaded. Please try again later."));
+                return;
+            }
+            // Show real (contactable) listings first; placeholders without a number go last.
+            cabs = loaded.flatMap(function (r) { return r.value; })
+                .sort(function (a, b) { return (cleanPhone(a.phone) ? 0 : 1) - (cleanPhone(b.phone) ? 0 : 1); });
+            render("all");
+        });
     })();
     </script>
 </body>

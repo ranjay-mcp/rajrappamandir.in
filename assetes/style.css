@@ -1273,3 +1273,6 @@ h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
 @media (max-width: 640px) {
     .cab-page .cab-cta-icon { display: none; }
 }
+.cab-page .cab-form-success { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: #e7f6ec; color: #17603a; font: 600 14px Arial, sans-serif; }
+.cab-page .cab-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cab-page .cab-register-form .hotel-btn:disabled { opacity: .65; cursor: wait; }
