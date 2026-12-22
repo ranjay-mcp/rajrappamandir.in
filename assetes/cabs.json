@@ -1,0 +1,55 @@
+{
+  "_help": "Cab list for /cab-booking.html. type must be one of: Hatchback, Sedan, SUV, Tempo Traveller. phone: 10-digit Indian mobile number (spaces allowed). The Call/WhatsApp buttons only appear when phone is a valid 10-digit number. Set whatsapp to false if the owner does not use WhatsApp.",
+  "cabs": [
+    {
+      "type": "Hatchback",
+      "model": "Car model (e.g. Maruti Swift)",
+      "seats": 4,
+      "ac": true,
+      "owner": "Owner name",
+      "phone": "",
+      "whatsapp": true,
+      "area": "Rajrappa"
+    },
+    {
+      "type": "Sedan",
+      "model": "Car model (e.g. Maruti Dzire)",
+      "seats": 4,
+      "ac": true,
+      "owner": "Owner name",
+      "phone": "",
+      "whatsapp": true,
+      "area": "Ramgarh"
+    },
+    {
+      "type": "SUV",
+      "model": "Car model (e.g. Mahindra Bolero)",
+      "seats": 7,
+      "ac": false,
+      "owner": "Owner name",
+      "phone": "",
+      "whatsapp": true,
+      "area": "Ramgarh"
+    },
+    {
+      "type": "SUV",
+      "model": "Car model (e.g. Toyota Innova)",
+      "seats": 7,
+      "ac": true,
+      "owner": "Owner name",
+      "phone": "",
+      "whatsapp": true,
+      "area": "Ranchi"
+    },
+    {
+      "type": "Tempo Traveller",
+      "model": "Car model (e.g. Force Tempo Traveller)",
+      "seats": 12,
+      "ac": true,
+      "owner": "Owner name",
+      "phone": "",
+      "whatsapp": false,
+      "area": "Ranchi"
+    }
+  ]
+}
