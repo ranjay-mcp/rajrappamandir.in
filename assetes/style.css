@@ -509,8 +509,6 @@ button.btn { border: 0; cursor: pointer; }
 .temple-page .kicker { color: var(--m); }
 .temple-page .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .temple-page .actions .btn { margin: 0; }
-.temple-page .breadcrumb { padding: 18px 0 0; font: 13px Arial, sans-serif; color: var(--u); }
-.temple-page .breadcrumb a { color: var(--m); }
 .temple-page .content { padding: 70px 0; }
 .temple-page .content.alt { background: #f3e8d8; }
 .temple-page .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: center; }
@@ -1073,3 +1071,125 @@ button.btn { border: 0; cursor: pointer; }
 .hotel-page .hotel-hero .hotel-btn.secondary { border-color: #ffffff99; color: #fff; }
 .hotel-page .hotel-hero .hotel-btn.secondary:hover { background: #ffffff1f; }
 .hotel-page .hotel-section .eyebrow { color: var(--m, #7a1f1f); }
+
+/* =========================================================
+   BREADCRUMB (sits at the top of each page hero)
+========================================================= */
+.breadcrumb {
+    display: inline-flex;
+    max-width: 100%;
+    margin: 0 0 22px;
+    padding: 7px 16px;
+    border: 1px solid rgba(243, 204, 114, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.breadcrumb::-webkit-scrollbar { display: none; }
+
+.breadcrumb ol {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    font: 600 13px/1.4 Arial, sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    color: #f3e6cf;
+}
+
+/* Gold chevron between items */
+.breadcrumb li + li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: 0 12px 0 10px;
+    border-top: 2px solid #d6a23a;
+    border-right: 2px solid #d6a23a;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px;
+    border-radius: 6px;
+    color: #f3e6cf;
+    font: inherit;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.breadcrumb a i { color: #f3cc72; font-size: 12px; }
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+    color: #f3cc72;
+    background: rgba(243, 204, 114, 0.12);
+}
+
+.breadcrumb a:focus-visible { outline: 2px solid #f3cc72; outline-offset: 2px; }
+
+.breadcrumb [aria-current="page"] {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #d6a23a;
+    color: #3b1010;
+    font-weight: 700;
+}
+
+.hero .breadcrumb + * { margin-top: 0; }
+
+/* =========================================================
+   HEADING SCALE — h1 is always clearly larger than h2
+========================================================= */
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
+
+@media (max-width: 560px) {
+    .breadcrumb { margin-bottom: 16px; padding: 6px 12px; }
+    .breadcrumb ol { font-size: 12px; }
+    .breadcrumb li + li::before { margin: 0 9px 0 7px; }
+
+    /* h1 ~2.4–2.9rem vs h2 ~1.7–2.0rem on phones */
+    h1,
+    .hero h1,
+    .history-page .hero h1,
+    .hotel-page .hotel-hero h1 { font-size: clamp(2.3rem, 10.5vw, 2.9rem); }
+    h2,
+    .history-page .section-heading h2,
+    .hotel-page .section-heading h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+}
+
+/* Long breadcrumb trails wrap on phones instead of widening the page */
+.hero > div, .hero-content, .hotel-hero-content { min-width: 0; }
+@media (max-width: 560px) {
+    .breadcrumb { overflow: visible; border-radius: 16px; }
+    .breadcrumb ol { flex-wrap: wrap; row-gap: 4px; white-space: normal; }
+    .breadcrumb li { white-space: nowrap; }
+}
+@media (max-width: 560px) {
+    /* Icon-only "Home" on phones; text stays available to screen readers */
+    .breadcrumb li:first-child a span {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .breadcrumb a i { font-size: 13px; }
+}
+@media (max-width: 560px) {
+    .breadcrumb { padding: 6px 10px; }
+    .breadcrumb a { padding: 2px; }
+    .breadcrumb li + li::before { width: 5px; height: 5px; margin: 0 7px 0 5px; }
+    .breadcrumb [aria-current="page"] { padding: 2px 8px; }
+}
