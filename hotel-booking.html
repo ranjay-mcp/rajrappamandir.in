@@ -3,6 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assetes/components.js" defer></script>
     <meta name="description" content="Explore accommodation and hotel options near Maa Chhinnamasta Temple, Rajrappa, Ramgarh, Jharkhand. Send a hotel booking enquiry and plan your visit.">
     <meta name="theme-color" content="#7a1f1f">
     <title>Hotel Booking Near Rajrappa Mandir | Maa Chhinnamasta Temple</title>
@@ -14,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hotel Booking Near Rajrappa Mandir | Maa Chhinnamasta Temple">
 <meta property="og:description" content="Explore accommodation and hotel options near Maa Chhinnamasta Temple, Rajrappa, Ramgarh, Jharkhand. Send a hotel booking enquiry and plan your visit.">
-<optgroup><meta property="og:url" content="https://rajrappamandir.in/hotel-booking.html">
+<meta property="og:url" content="https://rajrappamandir.in/hotel-booking.html">
 <meta property="og:site_name" content="Rajrappa Mandir">
 <!-- Share Preview Image -->
 <meta property="og:image" content="https://rajrappamandir.in/images/rajrappa-mandir-share.jpg">
@@ -28,12 +33,10 @@
 <meta name="twitter:title" content="Hotel Booking Near Rajrappa Mandir | Maa Chhinnamasta Temple">
 <meta name="twitter:description" content="Explore accommodation and hotel options near Maa Chhinnamasta Temple, Rajrappa, Ramgarh, Jharkhand. Send a hotel booking enquiry and plan your visit.">
 <meta name="twitter:image" content="https://rajrappamandir.in/images/rajrappa-mandir-share.jpg">
-  
 </head>
 <body>
     <!-- Shared site header is loaded from the same component as index.html. -->
     <div id="header"></div>
-
     <main class="hotel-page">
         <section class="hotel-hero">
             <div class="hotel-hero-content">
@@ -242,18 +245,6 @@
     <div id="footer"></div>
 
     <script>
-        async function loadComponent(id, file) {
-            try {
-                const response = await fetch(file);
-                if (!response.ok) throw new Error("Unable to load " + file);
-                document.getElementById(id).innerHTML = await response.text();
-            } catch (error) {
-                console.error(error);
-            }
-        }
-
-        loadComponent("header", "header.html");
-        loadComponent("footer", "footer.html");
 
         const today = new Date();
         const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)

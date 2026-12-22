@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assetes/components.js" defer></script>
 
   <title>History of Rajrappa Mandir | Maa Chhinnamasta, Jharkhand</title>
   <meta name="description"
@@ -21,7 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assetes/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 <div id="header"></div>
@@ -227,12 +233,3 @@
   <div id="footer"></div>
 </body>
 </html>
-<script>
-async function loadComponent(id, file) {
-    const response = await fetch(file);
-    document.getElementById(id).innerHTML = await response.text();
-}
-
-loadComponent("header", "header.html");
-loadComponent("footer", "footer.html");
-</script>

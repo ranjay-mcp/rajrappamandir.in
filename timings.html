@@ -1,6 +1,11 @@
 <!doctype html><html lang="en">
     <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assetes/components.js" defer></script>
 <meta name="description" content="Rajrappa Mandir Temple Timings | Maa Chhinnamasta Temple">
 <meta name="theme-color" content="#7a1f1f">
 <title>Rajrappa Mandir Temple Timings | Maa Chhinnamasta Temple</title>
@@ -55,12 +60,3 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
 <!-- Footer Section -->
 <div id="footer"></div>
 </body></html>
-<script>
-async function loadComponent(id, file) {
-    const response = await fetch(file);
-    document.getElementById(id).innerHTML = await response.text();
-}
-
-loadComponent("header", "header.html");
-loadComponent("footer", "footer.html");
-</script>

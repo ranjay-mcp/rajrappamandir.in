@@ -151,91 +151,97 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
     background: #e9e2d3;
 }
 
-/* ===== Tablet and Mobile ===== */
+/* ===== Mobile menu toggle (CSS-only; scripts in header.html do not run when injected) ===== */
+.nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
 
-@media (max-width: 900px) {
+.nav-toggle-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 0 11px;
+    border: 1px solid rgba(243, 204, 114, 0.45);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav-toggle-btn span {
+    display: block;
+    height: 2px;
+    background: #f3cc72;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle:focus-visible + .nav-toggle-btn {
+    outline: 3px solid #f3cc72;
+    outline-offset: 2px;
+}
+
+.main-nav .nav-donate > a {
+    background: #d6a23a;
+    color: #3b1010;
+    font-weight: 700;
+    padding-inline: 16px;
+}
+
+.main-nav .nav-donate > a:hover {
+    background: #f3cc72;
+    color: #3b1010;
+}
+
+/* ===== Tablet and Mobile: up to 960px ===== */
+@media (max-width: 960px) {
     .site-header .nav {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        padding-top: 16px;
-        padding-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-height: 68px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .nav-toggle-btn {
+        display: flex;
+    }
+
+    .nav-toggle:checked + .nav-toggle-btn span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle:checked + .nav-toggle-btn span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle:checked + .nav-toggle-btn span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
     }
 
     .main-nav {
+        display: none;
         width: 100%;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        padding-bottom: 8px;
+        border-top: 1px solid rgba(243, 204, 114, 0.25);
+    }
+
+    .nav-toggle:checked ~ .main-nav {
+        display: block;
     }
 
     .main-nav > ul {
-        display: flex;
-        justify-content: flex-start;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
         gap: 2px;
-    }
-}
-@media (max-width: 600px) {
-    .brand-title {
-        font-size: 21px;
-    }
-
-    .site-header .brand small {
-        font-size: 10px;
-    }
-
-    .main-nav > ul > li > a,
-    .main-nav > ul > li > details > summary {
-        padding: 9px 7px;
-        font-size: 12px;
-    }
-
-    .nav-dropdown .dropdown-menu {
-        width: 250px;
-        max-width: calc(100vw - 24px);
-    }
-}
-
-/* ===== Tablet: 641px to 1024px ===== */
-
-@media (max-width: 1024px) {
-    .site-header .nav {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .main-nav {
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .main-nav > ul {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-    }
-}
-
-/* ===== Mobile: up to 640px ===== */
-
-@media (max-width: 640px) {
-    .site-header .nav {
-        width: 94%;
-        padding-block: 12px;
-    }
-
-    .brand-title {
-        font-size: 1.2rem;
-        white-space: normal;
-    }
-
-    .brand small {
-        font-size: 0.75rem;
-    }
-
-    .main-nav > ul {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
+        padding-top: 8px;
     }
 
     .main-nav > ul > li {
@@ -247,22 +253,39 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
         width: 100%;
         min-height: 44px;
         justify-content: space-between;
+        font-size: 15px;
     }
 
-    .main-nav .dropdown-menu {
+    .nav-dropdown .dropdown-menu {
         position: static;
         width: 100%;
         max-width: 100%;
-        max-height: 260px;
-        overflow-y: auto;
+        margin: 2px 0 6px;
         box-shadow: none;
     }
 
     .main-nav .nav-donate > a {
         justify-content: center;
-        margin-left: 0;
+        margin-top: 6px;
     }
 }
+
+/* ===== Mobile: up to 600px ===== */
+@media (max-width: 600px) {
+    .brand-title {
+        font-size: 19px;
+    }
+
+    .site-header .brand {
+        gap: 2px;
+    }
+
+    .site-header .brand small {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+}
+
 
 /* =========================================================
    FOOTER
@@ -463,7 +486,79 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
         padding: 18px 10px;
     }
 }
-@media(max-width:800px){nav ul{display:none}.grid2,.contact{grid-template-columns:1fr}.cards,.facts{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery .tile:first-child{grid-row:span 2}}@media(max-width:560px){section{padding:60px 0}.cards,.facts,.gallery{grid-template-columns:1fr}.gallery .tile:first-child{grid-row:span 1}.photo{height:340px}}
+/* ===== General page fixes ===== */
+img, iframe, video { max-width: 100%; }
+h1, h2, h3 { overflow-wrap: break-word; }
+button.btn { border: 0; cursor: pointer; }
+.gallery .tile { height: auto; }
+.card-actions { flex-wrap: wrap; }
+
+/* ===== Timings page ===== */
+.schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 35px; }
+.schedule .panel h3 { color: var(--d); font-size: 1.5rem; margin: 0 0 15px; }
+.time-row { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--l); font: 14px Arial, sans-serif; color: var(--u); }
+.time-row:last-child { border-bottom: 0; }
+.time-row strong { color: var(--m); font-size: 15px; }
+.notice { margin-top: 28px; background: #fff5e5; border: 1px solid var(--l); border-radius: 18px; padding: 24px; }
+.notice b { color: var(--m); }
+
+/* ===== Temple detail pages (temples/*.html) ===== */
+.temple-page .hero-content { padding: 90px 0; }
+.temple-page .eyebrow, .temple-page .kicker { font: 700 12px Arial, sans-serif; letter-spacing: 2.5px; text-transform: uppercase; }
+.temple-page .eyebrow { color: #f1d99e; }
+.temple-page .kicker { color: var(--m); }
+.temple-page .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.temple-page .actions .btn { margin: 0; }
+.temple-page .breadcrumb { padding: 18px 0 0; font: 13px Arial, sans-serif; color: var(--u); }
+.temple-page .breadcrumb a { color: var(--m); }
+.temple-page .content { padding: 70px 0; }
+.temple-page .content.alt { background: #f3e8d8; }
+.temple-page .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: center; }
+.temple-page .note { margin-top: 20px; padding: 16px 18px; border-left: 4px solid var(--g); border-radius: 0 8px 8px 0; background: #f5ead9; font-size: 14px; }
+.temple-page .art-panel { min-height: 320px; display: grid; place-items: center; padding: 30px; border-radius: 22px; background: linear-gradient(135deg, var(--d), var(--m)); color: #f3cc72; text-align: center; font-size: 1.4rem; }
+.temple-page .card { padding: 24px; }
+.temple-page .card .icon { font-size: 30px; }
+.temple-page .card h3 { color: var(--d); margin: 8px 0; }
+.temple-page .card p { color: var(--u); margin: 0; }
+.temple-page .fact strong { display: block; color: var(--m); }
+.temple-page .fact span { font: 13px Arial, sans-serif; color: var(--u); }
+.temple-page .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+.temple-page .visit-box { background: #fff; border: 1px solid var(--l); border-radius: 18px; padding: 26px; }
+.temple-page .visit-box h3 { margin-top: 0; color: var(--d); }
+.temple-page .visit-box a { color: var(--m); font: 700 14px Arial, sans-serif; }
+.temple-page .disclaimer { margin-top: 20px; font-size: 13px; color: var(--u); }
+.temple-page .cta .actions { justify-content: center; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+    .grid2, .contact, .schedule { grid-template-columns: 1fr; }
+    .grid2 { gap: 30px; }
+    .cards, .facts { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+    .gallery .tile:first-child { grid-row: span 2; }
+    .photo { height: 400px; }
+    .temple-page .two-col, .temple-page .visit-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    section { padding: 56px 0; }
+    .hero { min-height: auto; }
+    .hero > div { padding: 64px 0; }
+    .hero h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+    .hero p { font-size: 1.05rem; }
+    h2 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+    .cards, .facts, .gallery { grid-template-columns: 1fr; }
+    .gallery { grid-auto-rows: 240px; }
+    .gallery .tile:first-child { grid-row: span 1; }
+    .photo { height: 300px; }
+    .panel { padding: 22px; }
+    .map { height: 300px; }
+    .time-row { display: block; }
+    .time-row strong { display: block; margin-top: 4px; }
+    .temple-page .hero-content { padding: 64px 0; }
+    .temple-page .content { padding: 52px 0; }
+    .temple-page .art-panel { min-height: 220px; }
+}
 
 
 /* History page wrapper */
@@ -972,3 +1067,9 @@ section{padding:85px 0}.k{font:700 12px Arial;letter-spacing:2.5px;text-transfor
             .hotel-page .enquiry-panel { padding:20px; }
         }
     
+
+/* ===== Contrast fixes ===== */
+.main-nav summary { font-family: Arial, sans-serif; }
+.hotel-page .hotel-hero .hotel-btn.secondary { border-color: #ffffff99; color: #fff; }
+.hotel-page .hotel-hero .hotel-btn.secondary:hover { background: #ffffff1f; }
+.hotel-page .hotel-section .eyebrow { color: var(--m, #7a1f1f); }
