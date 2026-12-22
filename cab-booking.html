@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#7a1f1f">
     <title>Cab Booking for Rajrappa Mandir | Maa Chhinnamasta Temple</title>
     <link rel="canonical" href="https://rajrappamandir.in/cab-booking.html">
-    <link rel="stylesheet" href="/assetes/style.css">
+    <link rel="stylesheet" href="assetes/style.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Open Graph / Social Media Share Tags -->
 <meta property="og:type" content="website">
@@ -39,7 +39,7 @@
                 <h1>Cab Booking for Rajrappa Mandir</h1>
                 <p>Find a local cab for your visit to Maa Chhinnamasta Temple. Compare car types and contact the owner directly to agree the route, timing and fare.</p>
                 <a class="hotel-btn" href="#cab-list">View Available Cabs</a>
-                <a class="hotel-btn secondary" href="#list-your-cab">List Your Cab</a>
+                <a class="hotel-btn secondary" href="#list-your-cab">Register Your Cab</a>
             </div>
         </section>
 
@@ -82,13 +82,67 @@
         </section>
 
         <section class="hotel-section" id="list-your-cab">
-            <div class="cab-cta">
-                <div>
-                    <div class="eyebrow">For Cab Owners</div>
-                    <h2>List Your Cab on Rajrappa Mandir</h2>
-                    <p>Run a cab service around Rajrappa, Ramgarh or Ranchi? Send us your car type, model, name and contact number to be added to this page.</p>
+            <div class="cab-register">
+                <div class="cab-cta">
+                    <div>
+                        <div class="eyebrow">For Cab Owners</div>
+                        <h2>Register Your Cab</h2>
+                        <p>Run a cab service around Rajrappa, Ramgarh or Ranchi? Fill in your details and send them to us on WhatsApp. We will add your cab to this page after checking the details.</p>
+                    </div>
+                    <i class="fa-brands fa-whatsapp cab-cta-icon" aria-hidden="true"></i>
                 </div>
-                <a class="hotel-btn" href="/contact.html">Contact Us</a>
+
+                <form class="enquiry-panel cab-register-form" id="cabRegisterForm" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="regOwner">Owner name</label>
+                            <input type="text" id="regOwner" name="owner" autocomplete="name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="regPhone">Contact number</label>
+                            <input type="tel" id="regPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="regType">Car type</label>
+                            <select id="regType" name="type" required>
+                                <option value="">Select car type</option>
+                                <option>Hatchback</option>
+                                <option>Sedan</option>
+                                <option>SUV</option>
+                                <option>Tempo Traveller</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="regModel">Car model</label>
+                            <input type="text" id="regModel" name="model" placeholder="e.g. Maruti Dzire" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="regSeats">Seats</label>
+                            <input type="number" id="regSeats" name="seats" min="1" max="20" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="regAc">AC</label>
+                            <select id="regAc" name="ac" required>
+                                <option>AC</option>
+                                <option>Non-AC</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="regArea">Area / base location</label>
+                            <input type="text" id="regArea" name="area" placeholder="e.g. Ramgarh" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="regWhatsapp">WhatsApp on this number?</label>
+                            <select id="regWhatsapp" name="whatsapp">
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="cab-form-error" id="regError" role="alert" hidden></p>
+                    <button type="submit" class="hotel-btn whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send Details on WhatsApp</button>
+                    <p class="form-help">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+                </form>
             </div>
         </section>
     </main>
@@ -96,6 +150,9 @@
     <div id="footer"></div>
 
     <script>
+    // WhatsApp number that receives cab registration requests (country code + number, digits only).
+    const CAB_REGISTRATION_WHATSAPP = "916200159525";
+
     (function () {
         "use strict";
 
@@ -201,6 +258,49 @@
                 });
                 render(btn.dataset.type);
             });
+        });
+
+        // Cab registration: build a WhatsApp message from the form.
+        const regForm = document.getElementById("cabRegisterForm");
+        const regError = document.getElementById("regError");
+
+        regForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const f = regForm.elements;
+            const missing = ["owner", "phone", "type", "model", "seats", "area"].filter(function (name) {
+                return !String(f[name].value).trim();
+            });
+            const phone = cleanPhone(f.phone.value);
+
+            let message = "";
+            if (missing.length) message = "Please fill in all the fields.";
+            else if (!phone) message = "Please enter a valid 10-digit mobile number.";
+
+            if (message) {
+                regError.textContent = message;
+                regError.hidden = false;
+                (missing.length ? f[missing[0]] : f.phone).focus();
+                return;
+            }
+            regError.hidden = true;
+
+            const text = [
+                "Namaste, I would like to register my cab on rajrappamandir.in.",
+                "",
+                "Owner name: " + f.owner.value.trim(),
+                "Contact number: " + formatPhone(phone),
+                "WhatsApp on this number: " + f.whatsapp.value,
+                "Car type: " + f.type.value,
+                "Car model: " + f.model.value.trim(),
+                "Seats: " + f.seats.value,
+                "AC: " + f.ac.value,
+                "Area: " + f.area.value.trim()
+            ].join("\n");
+
+            const url = "https://wa.me/" + CAB_REGISTRATION_WHATSAPP + "?text=" + encodeURIComponent(text);
+            const win = window.open(url, "_blank");
+            if (win) win.opener = null;
+            else window.location.href = url; // pop-up blocked: open in the same tab
         });
 
         fetch("/assetes/cabs.json")
