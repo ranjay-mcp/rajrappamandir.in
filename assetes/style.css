@@ -1073,22 +1073,12 @@ button.btn { border: 0; cursor: pointer; }
 .hotel-page .hotel-section .eyebrow { color: var(--m, #7a1f1f); }
 
 /* =========================================================
-   BREADCRUMB (own strip between the site header and the page hero)
+   BREADCRUMB (sits at the top of each page hero)
 ========================================================= */
-.breadcrumb-bar {
-    padding: 12px 0;
-    background: linear-gradient(90deg, #3b1010, #5a1818);
-    border-bottom: 1px solid rgba(214, 162, 58, 0.4);
-}
-
-/* Hotel directory pages sit inside a padded container */
-.hotel-wrap .breadcrumb-bar { border-radius: 14px; border: 1px solid rgba(214, 162, 58, 0.4); }
-.hotel-wrap .breadcrumb-bar .wrap { width: auto; padding: 0 16px; }
-
 .breadcrumb {
     display: inline-flex;
     max-width: 100%;
-    margin: 0;
+    margin: 0 0 22px;
     padding: 7px 16px;
     border: 1px solid rgba(243, 204, 114, 0.35);
     border-radius: 999px;
@@ -1160,7 +1150,29 @@ button.btn { border: 0; cursor: pointer; }
     font-weight: 700;
 }
 
+.hero .breadcrumb + * { margin-top: 0; }
 
+/* Pages without a hero (e.g. hotel details): give the pill its own dark background */
+.hotel-wrap > .breadcrumb { margin-top: 20px; background: #3b1010; }
+
+/* Breadcrumb placed below the hero (all pages): align with the page content
+   and use a dark pill so the light text stays readable on the cream background */
+.breadcrumb-row { width: min(1160px, 92%); margin: 24px auto 0; }
+.breadcrumb-row .breadcrumb { margin: 0; background: #3b1010; }
+/* Pull the first section up under the breadcrumb. !important because each page
+   sets its own section padding (section, .section, .content, .hotel-section…) */
+.breadcrumb-row + section:not(.hotel-card) { padding-top: 36px !important; }
+
+/* Hotel directory pages (frontend/) sit inside the padded .hotel-wrap container,
+   and their hero card already has a bottom margin */
+.hotel-wrap > .breadcrumb-row { width: auto; margin: -20px 0 28px; }
+.hotel-wrap > .breadcrumb-row + section:not(.hotel-card) { padding-top: 0 !important; }
+
+@media (max-width: 560px) {
+    .breadcrumb-row { margin-top: 16px; }
+    .breadcrumb-row + section:not(.hotel-card) { padding-top: 28px !important; }
+    .hotel-wrap > .breadcrumb-row { margin: -24px 0 20px; }
+}
 
 /* =========================================================
    HEADING SCALE — h1 is always clearly larger than h2
@@ -1168,8 +1180,7 @@ button.btn { border: 0; cursor: pointer; }
 h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
 
 @media (max-width: 560px) {
-    .breadcrumb { padding: 6px 12px; }
-    .breadcrumb-bar { padding: 10px 0; }
+    .breadcrumb { margin-bottom: 16px; padding: 6px 12px; }
     .breadcrumb ol { font-size: 12px; }
     .breadcrumb li + li::before { margin: 0 9px 0 7px; }
 
