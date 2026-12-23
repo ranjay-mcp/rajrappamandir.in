@@ -1073,12 +1073,22 @@ button.btn { border: 0; cursor: pointer; }
 .hotel-page .hotel-section .eyebrow { color: var(--m, #7a1f1f); }
 
 /* =========================================================
-   BREADCRUMB (sits at the top of each page hero)
+   BREADCRUMB (own strip between the site header and the page hero)
 ========================================================= */
+.breadcrumb-bar {
+    padding: 12px 0;
+    background: linear-gradient(90deg, #3b1010, #5a1818);
+    border-bottom: 1px solid rgba(214, 162, 58, 0.4);
+}
+
+/* Hotel directory pages sit inside a padded container */
+.hotel-wrap .breadcrumb-bar { border-radius: 14px; border: 1px solid rgba(214, 162, 58, 0.4); }
+.hotel-wrap .breadcrumb-bar .wrap { width: auto; padding: 0 16px; }
+
 .breadcrumb {
     display: inline-flex;
     max-width: 100%;
-    margin: 0 0 22px;
+    margin: 0;
     padding: 7px 16px;
     border: 1px solid rgba(243, 204, 114, 0.35);
     border-radius: 999px;
@@ -1150,7 +1160,7 @@ button.btn { border: 0; cursor: pointer; }
     font-weight: 700;
 }
 
-.hero .breadcrumb + * { margin-top: 0; }
+
 
 /* =========================================================
    HEADING SCALE — h1 is always clearly larger than h2
@@ -1158,7 +1168,8 @@ button.btn { border: 0; cursor: pointer; }
 h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
 
 @media (max-width: 560px) {
-    .breadcrumb { margin-bottom: 16px; padding: 6px 12px; }
+    .breadcrumb { padding: 6px 12px; }
+    .breadcrumb-bar { padding: 10px 0; }
     .breadcrumb ol { font-size: 12px; }
     .breadcrumb li + li::before { margin: 0 9px 0 7px; }
 
