@@ -94,3 +94,21 @@ This keeps the same URL. (A *New deployment* creates a new URL, which you would 
 | Form says "could not submit" | Check `CAB_API_URL` is the `/exec` URL and the deployment access is **Anyone**. |
 | Approve link says "not valid" | `ADMIN_KEY` was changed after the message was sent; approve by ticking the box instead. |
 | Changes to `Code.gs` not taking effect | Deploy a **New version** (see above). |
+
+---
+
+# Hotel listings — setup
+
+`hotel-listings.html` (free basic hotel listings) works the same way as the cab page, using [`HotelListings.gs`](HotelListings.gs).
+
+Use a **separate** Google Sheet and Apps Script project, because each web app can only handle one form.
+
+1. Create a new blank sheet, e.g. **Rajrappa Hotel Listings**, and open **Extensions → Apps Script**.
+2. Paste the full contents of `HotelListings.gs` and click **Save**.
+3. Add the same three Script Properties as above (`CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY`, `ADMIN_KEY`). You can reuse the CallMeBot key.
+4. Run **`setup`** once. The sheet gets a **Hotels** tab.
+5. **Deploy → New deployment → Web app**, Execute as **Me**, access **Anyone**. Copy the `/exec` URL.
+6. In `hotel-listings.html`, paste the URL into `const HOTEL_API_URL = "";` and push.
+
+Until the URL is added, the form opens WhatsApp with the owner's details filled in, and you can add listings by hand in `assetes/hotels.json`.
+Approve, reject, hide and edit listings exactly as described for cabs above.

@@ -1,0 +1,47 @@
+{
+  "_help": "Free basic hotel listings for /hotel-listings.html. type must be one of: Hotel, Lodge, Guest House, Dharamshala, Homestay. distance: km from Maa Chhinnamasta Temple (number, optional). priceFrom: lowest room rate per night in rupees (number, optional; leave out to show 'Contact for rates'). amenities: any of AC, Parking, Food, Wi-Fi, Hot Water, Family Rooms. phone: 10-digit Indian mobile number (spaces allowed). The Call/WhatsApp buttons only appear when phone is a valid 10-digit number. Set whatsapp to false if the owner does not use WhatsApp.",
+  "hotels": [
+    {
+      "name": "Property name",
+      "type": "Hotel",
+      "area": "Rajrappa",
+      "distance": 1,
+      "priceFrom": 1200,
+      "amenities": ["AC", "Parking", "Food"],
+      "contact": "Owner / manager name",
+      "phone": "",
+      "whatsapp": true
+    },
+    {
+      "name": "Property name",
+      "type": "Lodge",
+      "area": "Chitarpur",
+      "distance": 8,
+      "amenities": ["Parking", "Hot Water"],
+      "contact": "Owner / manager name",
+      "phone": "",
+      "whatsapp": true
+    },
+    {
+      "name": "Property name",
+      "type": "Dharamshala",
+      "area": "Rajrappa",
+      "distance": 0.5,
+      "amenities": ["Family Rooms", "Food"],
+      "contact": "Owner / manager name",
+      "phone": "",
+      "whatsapp": false
+    },
+    {
+      "name": "Property name",
+      "type": "Guest House",
+      "area": "Ramgarh",
+      "distance": 28,
+      "priceFrom": 900,
+      "amenities": ["AC", "Wi-Fi", "Parking"],
+      "contact": "Owner / manager name",
+      "phone": "",
+      "whatsapp": true
+    }
+  ]
+}
